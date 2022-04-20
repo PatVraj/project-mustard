@@ -37,6 +37,7 @@ string Block::calculateHash() {
 
 void Block::mineBlock(unsigned int difficulty) 
 {
+    // i dont know if i did this right
     int zero = 0;
     string tmp = calculateHash();
     for(int i = 0; i < tmp.size(); i++)

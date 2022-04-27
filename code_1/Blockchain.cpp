@@ -98,5 +98,12 @@ int Blockchain::getBalanceOfAddress(string address) {
 }
 
 void Blockchain::prettyPrint() {
-    // TODO
+    for(int i = 0; i < chain.size(); i++) {
+        cout << "Block " << i << ":" << endl;
+        cout << "Previous Hash: "<<chain[i].getPrevHash() << endl;
+        cout << "Hash code: " << chain[i].calculateHash() << endl;
+        for(int j = 0; j < (chain[i].getTransactions()).size(); j++) {
+            cout << chain[i].getTransactions()[j].toString() << endl;
+        }
+    }
 }

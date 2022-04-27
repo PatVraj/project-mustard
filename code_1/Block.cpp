@@ -40,20 +40,23 @@ string Block::calculateHash() {
 void Block::mineBlock(unsigned int difficulty) 
 {
     // i dont know if i did this right
-    int zero = 0;
-    string tmp = calculateHash();
-    for(int i = 0; i < tmp.size(); i++)
-    {
-        if(tmp[i] == 0)
-        {
-            zero++;
+    string test = calculateHash();
+    int count = 0;
+    while(true) {
+        for(int i = 0; i < test.length(); i++) {
+            if(test[i] == '0') {
+                count++;
+            } else {
+                break;
+            }
         }
-        if(zero == difficulty)
-        {
-            hash = tmp;
+        if (count == difficulty) {
+             break;
+        } else {
+            test = calculateHash();
+            nonce++;
         }
-    }
-    
+    }    
 }
 
 string Block::toString() {

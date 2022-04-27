@@ -20,5 +20,6 @@ public:
     void mineBlock(unsigned int nDifficulty);
     string toString();
     string getPrevHash();
+    vector<Transaction> getTransactions();
 };
 

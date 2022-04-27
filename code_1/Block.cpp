@@ -25,7 +25,9 @@ string Block::getPrevHash()
 {
     return previousHash;
 }
-
+vector<Transaction> Block::getTransactions() {
+    return transactions;
+}
 string Block::calculateHash() {
     string con = "" + nonce + previousHash + to_string(timestamp);
     for(int i = 0; i < transactions.size(); i++)

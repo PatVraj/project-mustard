@@ -3,4 +3,15 @@ build/*
 ipch
 
 # exception to the rule
-!build/.gitkeep 
+!build/.gitkeep __pycache__/
+.venv/
+env/
+.env
+.ipynb_checkpoints/
+*.csv
+*.tsv
+*.npy
+*.db
+*.sqlite
+.DS_Store
+node_modules/
